@@ -1,0 +1,18 @@
+# Dependencies
+/node_modules/
+
+# Next.js output
+/.next/
+/out/
+
+# Local environment files
+.env*
+!.env.example
+
+# Local SQLite data and uploaded product images
+/data/
+/uploads/products/
+
+# Build and system files
+*.tsbuildinfo
+.DS_Store
