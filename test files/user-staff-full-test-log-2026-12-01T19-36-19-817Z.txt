@@ -1,0 +1,162 @@
+TREDO USER + STAFF — FULL ATTRIBUTE TEST LOG
+Started: 2026-12-01T19:36:19.830Z
+Database: isolated in-memory SQLite; project database is untouched
+Schema: lib/schema.sql + staff table definition from lib/migrations.ts
+Each column runs all 10 test-template categories.
+=============================================================================================================================
+[FAIL] U-ID-01 | users.id | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=SQLite accepted value
+[FAIL] U-ID-02 | users.id | Min -1 | Input=-1 | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-ID-03 | users.id | Min (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-ID-04 | users.id | Min +1 | Input=2 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-ID-05 | users.id | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-ID-06 | users.id | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-ID-07 | users.id | Max +1 | Input=2147483648 | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-ID-08 | users.id | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-ID-09 | users.id | Extreme Max | Input=9007199254740991 | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-ID-10 | users.id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] U-NAME-01 | users.name | Extreme Min | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] U-NAME-02 | users.name | Min -1 | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] U-NAME-03 | users.name | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-NAME-04 | users.name | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-NAME-05 | users.name | Max -1 | Input="NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-NAME-06 | users.name | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-NAME-07 | users.name | Max +1 | Input="YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY" | Expected=REJECT | Actual=REJECT
+[PASS] U-NAME-08 | users.name | Mid | Input="MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-NAME-09 | users.name | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ" | Expected=REJECT | Actual=REJECT
+[PASS] U-NAME-10 | users.name | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-EMAIL-01 | users.email | Extreme Min | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[FAIL] U-EMAIL-02 | users.email | Min -1 | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-EMAIL-03 | users.email | Min (Boundary) | Input="a" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-EMAIL-04 | users.email | Min +1 | Input="ab" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-EMAIL-05 | users.email | Max -1 | Input="eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-EMAIL-06 | users.email | Max (Boundary) | Input="fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-EMAIL-07 | users.email | Max +1 | Input="gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-EMAIL-08 | users.email | Mid | Input="mid@example.test" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-EMAIL-09 | users.email | Extreme Max | Input="hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-EMAIL-10 | users.email | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-PASSWORD-01 | users.password | Extreme Min | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[FAIL] U-PASSWORD-02 | users.password | Min -1 | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-PASSWORD-03 | users.password | Min (Boundary) | Input="x" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-PASSWORD-04 | users.password | Min +1 | Input="xx" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-PASSWORD-05 | users.password | Max -1 | Input="pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-PASSWORD-06 | users.password | Max (Boundary) | Input="ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-PASSWORD-07 | users.password | Max +1 | Input="pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-PASSWORD-08 | users.password | Mid | Input="hashed_password_value" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-PASSWORD-09 | users.password | Extreme Max | Input="pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-PASSWORD-10 | users.password | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-CREATED_AT-01 | users.created_at | Extreme Min | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-CREATED_AT-02 | users.created_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-CREATED_AT-03 | users.created_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-CREATED_AT-04 | users.created_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-CREATED_AT-05 | users.created_at | Max -1 | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-CREATED_AT-06 | users.created_at | Max (Boundary) | Input="ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-CREATED_AT-07 | users.created_at | Max +1 | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-CREATED_AT-08 | users.created_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-CREATED_AT-09 | users.created_at | Extreme Max | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-CREATED_AT-10 | users.created_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-UPDATED_AT-01 | users.updated_at | Extreme Min | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-UPDATED_AT-02 | users.updated_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-UPDATED_AT-03 | users.updated_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-UPDATED_AT-04 | users.updated_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-UPDATED_AT-05 | users.updated_at | Max -1 | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-UPDATED_AT-06 | users.updated_at | Max (Boundary) | Input="ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-UPDATED_AT-07 | users.updated_at | Max +1 | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-UPDATED_AT-08 | users.updated_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] U-UPDATED_AT-09 | users.updated_at | Extreme Max | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] U-UPDATED_AT-10 | users.updated_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-ID-01 | staff.id | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=SQLite accepted value
+[FAIL] S-ID-02 | staff.id | Min -1 | Input=-1 | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-ID-03 | staff.id | Min (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-ID-04 | staff.id | Min +1 | Input=2 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-ID-05 | staff.id | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-ID-06 | staff.id | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-ID-07 | staff.id | Max +1 | Input=2147483648 | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-ID-08 | staff.id | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-ID-09 | staff.id | Extreme Max | Input=9007199254740991 | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-ID-10 | staff.id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] S-NAME-01 | staff.name | Extreme Min | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] S-NAME-02 | staff.name | Min -1 | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] S-NAME-03 | staff.name | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-NAME-04 | staff.name | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-NAME-05 | staff.name | Max -1 | Input="NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-NAME-06 | staff.name | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-NAME-07 | staff.name | Max +1 | Input="YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY" | Expected=REJECT | Actual=REJECT
+[PASS] S-NAME-08 | staff.name | Mid | Input="MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-NAME-09 | staff.name | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ" | Expected=REJECT | Actual=REJECT
+[PASS] S-NAME-10 | staff.name | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-EMAIL-01 | staff.email | Extreme Min | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[FAIL] S-EMAIL-02 | staff.email | Min -1 | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-EMAIL-03 | staff.email | Min (Boundary) | Input="a" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-EMAIL-04 | staff.email | Min +1 | Input="ab" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-EMAIL-05 | staff.email | Max -1 | Input="eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-EMAIL-06 | staff.email | Max (Boundary) | Input="fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-EMAIL-07 | staff.email | Max +1 | Input="gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-EMAIL-08 | staff.email | Mid | Input="mid@example.test" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-EMAIL-09 | staff.email | Extreme Max | Input="hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-EMAIL-10 | staff.email | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-PASSWORD-01 | staff.password | Extreme Min | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[FAIL] S-PASSWORD-02 | staff.password | Min -1 | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-PASSWORD-03 | staff.password | Min (Boundary) | Input="x" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-PASSWORD-04 | staff.password | Min +1 | Input="xx" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-PASSWORD-05 | staff.password | Max -1 | Input="pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-PASSWORD-06 | staff.password | Max (Boundary) | Input="ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-PASSWORD-07 | staff.password | Max +1 | Input="pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-PASSWORD-08 | staff.password | Mid | Input="hashed_password_value" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-PASSWORD-09 | staff.password | Extreme Max | Input="pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-PASSWORD-10 | staff.password | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-IS_ACTIVE-01 | staff.is_active | Extreme Min | Input=-999 | Expected=REJECT | Actual=REJECT
+[PASS] S-IS_ACTIVE-02 | staff.is_active | Min -1 | Input=-1 | Expected=REJECT | Actual=REJECT
+[PASS] S-IS_ACTIVE-03 | staff.is_active | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-IS_ACTIVE-04 | staff.is_active | Min +1 | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-IS_ACTIVE-05 | staff.is_active | Max -1 | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-IS_ACTIVE-06 | staff.is_active | Max (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-IS_ACTIVE-07 | staff.is_active | Max +1 | Input=2 | Expected=REJECT | Actual=REJECT
+[PASS] S-IS_ACTIVE-08 | staff.is_active | Mid | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-IS_ACTIVE-09 | staff.is_active | Extreme Max | Input=999 | Expected=REJECT | Actual=REJECT
+[PASS] S-IS_ACTIVE-10 | staff.is_active | Invalid data type | Input="active" | Expected=REJECT | Actual=REJECT
+[FAIL] S-CREATED_AT-01 | staff.created_at | Extreme Min | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-CREATED_AT-02 | staff.created_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-CREATED_AT-03 | staff.created_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-CREATED_AT-04 | staff.created_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-CREATED_AT-05 | staff.created_at | Max -1 | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-CREATED_AT-06 | staff.created_at | Max (Boundary) | Input="ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-CREATED_AT-07 | staff.created_at | Max +1 | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-CREATED_AT-08 | staff.created_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-CREATED_AT-09 | staff.created_at | Extreme Max | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-CREATED_AT-10 | staff.created_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-UPDATED_AT-01 | staff.updated_at | Extreme Min | Input="" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-UPDATED_AT-02 | staff.updated_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-UPDATED_AT-03 | staff.updated_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-UPDATED_AT-04 | staff.updated_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-UPDATED_AT-05 | staff.updated_at | Max -1 | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-UPDATED_AT-06 | staff.updated_at | Max (Boundary) | Input="ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-UPDATED_AT-07 | staff.updated_at | Max +1 | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-UPDATED_AT-08 | staff.updated_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[FAIL] S-UPDATED_AT-09 | staff.updated_at | Extreme Max | Input="tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt" | Expected=REJECT | Actual=SQLite accepted value
+[PASS] S-UPDATED_AT-10 | staff.updated_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-NAME-NULL | users.name | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] U-EMAIL-NULL | users.email | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] U-PASSWORD-NULL | users.password | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] U-CREATED_AT-NULL | users.created_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] U-UPDATED_AT-NULL | users.updated_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] S-NAME-NULL | staff.name | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] S-EMAIL-NULL | staff.email | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] S-PASSWORD-NULL | staff.password | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] S-CREATED_AT-NULL | staff.created_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] S-UPDATED_AT-NULL | staff.updated_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] S-IS_ACTIVE-NULL | staff.is_active | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] U-EMAIL-FORMAT | users.email | Other test: malformed email format | Input="not-an-email" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-EMAIL-FORMAT | staff.email | Other test: malformed email format | Input="not-an-email" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-EMAIL-UNIQUE-01 | users.email | Other test: duplicate email | Input="unique-users@example.test" | Expected=REJECT | Actual=REJECT
+[PASS] U-EMAIL-UNIQUE-02 | users.email | Other test: duplicate email with different case | Input="UNIQUE-USERS@EXAMPLE.TEST" | Expected=REJECT | Actual=REJECT
+[PASS] S-EMAIL-UNIQUE-01 | staff.email | Other test: duplicate email | Input="unique-staff@example.test" | Expected=REJECT | Actual=REJECT
+[PASS] S-EMAIL-UNIQUE-02 | staff.email | Other test: duplicate email with different case | Input="UNIQUE-STAFF@EXAMPLE.TEST" | Expected=REJECT | Actual=REJECT
+[PASS] U-ID-DEFAULT | users.id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-CREATED_AT-DEFAULT | users.created_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] U-UPDATED_AT-DEFAULT | users.updated_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-ID-DEFAULT | staff.id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-CREATED_AT-DEFAULT | staff.created_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] S-UPDATED_AT-DEFAULT | staff.updated_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+=============================================================================================================================
+SUMMARY: 117 PASSED, 36 FAILED, 153 TOTAL
+Finished: 2026-12-01T19:36:19.895Z

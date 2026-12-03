@@ -1,0 +1,422 @@
+TREDO ORDERS (orders + order_items) — FULL ATTRIBUTE TEST LOG
+Started: 2026-12-01T20:56:12.751Z
+Database: isolated in-memory SQLite; project database is untouched
+Schema: lib/schema.sql + the index/column additions from lib/migrations.ts (v1 payment indexes, v3 reviews.rating)
+Tables: orders, order_items
+Each column runs all 10 test-template categories, then NULL / omitted-value checks.
+Expected values describe what the SQLite schema itself enforces; rules enforced only by the API are noted as ACCEPT.
+=============================================================================================================================
+[PASS] O-ID-01 | orders.id | Extreme Min | Input=-2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ID-02 | orders.id | Min -1 | Input=-1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ID-03 | orders.id | Min (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ID-04 | orders.id | Min +1 | Input=2 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ID-05 | orders.id | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ID-06 | orders.id | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ID-07 | orders.id | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ID-08 | orders.id | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ID-09 | orders.id | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ID-10 | orders.id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] O-USER_ID-01 | orders.user_id | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] O-USER_ID-02 | orders.user_id | Min -1 | Input=0 | Expected=REJECT | Actual=REJECT
+[PASS] O-USER_ID-03 | orders.user_id | Min (Boundary) | Input=1 | Expected=REJECT | Actual=REJECT
+[PASS] O-USER_ID-04 | orders.user_id | Min +1 | Input=2 | Expected=REJECT | Actual=REJECT
+[PASS] O-USER_ID-05 | orders.user_id | Max -1 | Input=2147483646 | Expected=REJECT | Actual=REJECT
+[PASS] O-USER_ID-06 | orders.user_id | Max (Boundary) | Input=2147483647 | Expected=REJECT | Actual=REJECT
+[PASS] O-USER_ID-07 | orders.user_id | Max +1 | Input=2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] O-USER_ID-08 | orders.user_id | Mid | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-USER_ID-09 | orders.user_id | Extreme Max | Input=9007199254740991 | Expected=REJECT | Actual=REJECT
+[PASS] O-USER_ID-10 | orders.user_id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] O-FULL_NAME-01 | orders.full_name | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-FULL_NAME-02 | orders.full_name | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-FULL_NAME-03 | orders.full_name | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-FULL_NAME-04 | orders.full_name | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-FULL_NAME-05 | orders.full_name | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-FULL_NAME-06 | orders.full_name | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-FULL_NAME-07 | orders.full_name | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-FULL_NAME-08 | orders.full_name | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-FULL_NAME-09 | orders.full_name | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-FULL_NAME-10 | orders.full_name | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-01 | orders.phone | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-02 | orders.phone | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-03 | orders.phone | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-04 | orders.phone | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-05 | orders.phone | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-06 | orders.phone | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-07 | orders.phone | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-08 | orders.phone | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-09 | orders.phone | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PHONE-10 | orders.phone | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-01 | orders.email | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-02 | orders.email | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-03 | orders.email | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-04 | orders.email | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-05 | orders.email | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-06 | orders.email | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-07 | orders.email | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-08 | orders.email | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-09 | orders.email | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-10 | orders.email | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-01 | orders.address | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-02 | orders.address | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-03 | orders.address | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-04 | orders.address | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-05 | orders.address | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-06 | orders.address | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-07 | orders.address | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-08 | orders.address | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-09 | orders.address | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-ADDRESS-10 | orders.address | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-SUBTOTAL-01 | orders.subtotal | Extreme Min | Input=-999999999 | Expected=REJECT | Actual=REJECT
+[PASS] O-SUBTOTAL-02 | orders.subtotal | Min -1 | Input=-0.01 | Expected=REJECT | Actual=REJECT
+[PASS] O-SUBTOTAL-03 | orders.subtotal | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-SUBTOTAL-04 | orders.subtotal | Min +1 | Input=0.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-SUBTOTAL-05 | orders.subtotal | Max -1 | Input=999999999.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-SUBTOTAL-06 | orders.subtotal | Max (Boundary) | Input=1000000000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-SUBTOTAL-07 | orders.subtotal | Max +1 | Input=1000000000.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-SUBTOTAL-08 | orders.subtotal | Mid | Input=49.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-SUBTOTAL-09 | orders.subtotal | Extreme Max | Input=1e+308 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-SUBTOTAL-10 | orders.subtotal | Invalid data type | Input="abc" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-DELIVERY_FEE-01 | orders.delivery_fee | Extreme Min | Input=-999999999 | Expected=REJECT | Actual=REJECT
+[PASS] O-DELIVERY_FEE-02 | orders.delivery_fee | Min -1 | Input=-0.01 | Expected=REJECT | Actual=REJECT
+[PASS] O-DELIVERY_FEE-03 | orders.delivery_fee | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-DELIVERY_FEE-04 | orders.delivery_fee | Min +1 | Input=0.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-DELIVERY_FEE-05 | orders.delivery_fee | Max -1 | Input=999999999.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-DELIVERY_FEE-06 | orders.delivery_fee | Max (Boundary) | Input=1000000000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-DELIVERY_FEE-07 | orders.delivery_fee | Max +1 | Input=1000000000.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-DELIVERY_FEE-08 | orders.delivery_fee | Mid | Input=49.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-DELIVERY_FEE-09 | orders.delivery_fee | Extreme Max | Input=1e+308 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-DELIVERY_FEE-10 | orders.delivery_fee | Invalid data type | Input="abc" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL-01 | orders.total | Extreme Min | Input=-999999999 | Expected=REJECT | Actual=REJECT
+[PASS] O-TOTAL-02 | orders.total | Min -1 | Input=-0.01 | Expected=REJECT | Actual=REJECT
+[PASS] O-TOTAL-03 | orders.total | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL-04 | orders.total | Min +1 | Input=0.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL-05 | orders.total | Max -1 | Input=999999999.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL-06 | orders.total | Max (Boundary) | Input=1000000000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL-07 | orders.total | Max +1 | Input=1000000000.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL-08 | orders.total | Mid | Input=49.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL-09 | orders.total | Extreme Max | Input=1e+308 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL-10 | orders.total | Invalid data type | Input="abc" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STATUS-01 | orders.status | Extreme Min | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-02 | orders.status | Min -1 | Input="Unknown" | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-03 | orders.status | Min (Boundary) | Input="Pending" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STATUS-04 | orders.status | Min +1 | Input="Processing" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STATUS-05 | orders.status | Max -1 | Input="Completed" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STATUS-06 | orders.status | Max (Boundary) | Input="Cancelled" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STATUS-07 | orders.status | Max +1 | Input="Cancelled_x" | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-08 | orders.status | Mid | Input="Completed" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STATUS-09 | orders.status | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[1000 chars]" | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-10 | orders.status | Invalid data type | Input=123 | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_METHOD-01 | orders.payment_method | Extreme Min | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_METHOD-02 | orders.payment_method | Min -1 | Input="Unknown" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_METHOD-03 | orders.payment_method | Min (Boundary) | Input="cash_on_delivery" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_METHOD-04 | orders.payment_method | Min +1 | Input="stripe" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_METHOD-05 | orders.payment_method | Max -1 | Input="cash_on_delivery" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_METHOD-06 | orders.payment_method | Max (Boundary) | Input="stripe" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_METHOD-07 | orders.payment_method | Max +1 | Input="stripe_x" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_METHOD-08 | orders.payment_method | Mid | Input="stripe" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_METHOD-09 | orders.payment_method | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[1000 chars]" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_METHOD-10 | orders.payment_method | Invalid data type | Input=123 | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-01 | orders.payment_status | Extreme Min | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-02 | orders.payment_status | Min -1 | Input="Unknown" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-03 | orders.payment_status | Min (Boundary) | Input="unknown" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_STATUS-04 | orders.payment_status | Min +1 | Input="unpaid" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_STATUS-05 | orders.payment_status | Max -1 | Input="failed" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_STATUS-06 | orders.payment_status | Max (Boundary) | Input="expired" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_STATUS-07 | orders.payment_status | Max +1 | Input="expired_x" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-08 | orders.payment_status | Mid | Input="paid" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_STATUS-09 | orders.payment_status | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[1000 chars]" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-10 | orders.payment_status | Invalid data type | Input=123 | Expected=REJECT | Actual=REJECT
+[PASS] O-CURRENCY-01 | orders.currency | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-02 | orders.currency | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-03 | orders.currency | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-04 | orders.currency | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-05 | orders.currency | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-06 | orders.currency | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-07 | orders.currency | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-08 | orders.currency | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-09 | orders.currency | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-10 | orders.currency | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL_MINOR-01 | orders.total_minor | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] O-TOTAL_MINOR-02 | orders.total_minor | Min -1 | Input=-1 | Expected=REJECT | Actual=REJECT
+[PASS] O-TOTAL_MINOR-03 | orders.total_minor | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL_MINOR-04 | orders.total_minor | Min +1 | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL_MINOR-05 | orders.total_minor | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL_MINOR-06 | orders.total_minor | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL_MINOR-07 | orders.total_minor | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL_MINOR-08 | orders.total_minor | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL_MINOR-09 | orders.total_minor | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL_MINOR-10 | orders.total_minor | Invalid data type | Input="not-a-number" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-01 | orders.checkout_request_id | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-02 | orders.checkout_request_id | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-03 | orders.checkout_request_id | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-04 | orders.checkout_request_id | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-05 | orders.checkout_request_id | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-06 | orders.checkout_request_id | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-07 | orders.checkout_request_id | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-08 | orders.checkout_request_id | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-09 | orders.checkout_request_id | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-10 | orders.checkout_request_id | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-01 | orders.checkout_request_hash | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-02 | orders.checkout_request_hash | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-03 | orders.checkout_request_hash | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-04 | orders.checkout_request_hash | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-05 | orders.checkout_request_hash | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-06 | orders.checkout_request_hash | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-07 | orders.checkout_request_hash | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-08 | orders.checkout_request_hash | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-09 | orders.checkout_request_hash | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-10 | orders.checkout_request_hash | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-01 | orders.stripe_checkout_session_id | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-02 | orders.stripe_checkout_session_id | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-03 | orders.stripe_checkout_session_id | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-04 | orders.stripe_checkout_session_id | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-05 | orders.stripe_checkout_session_id | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-06 | orders.stripe_checkout_session_id | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-07 | orders.stripe_checkout_session_id | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-08 | orders.stripe_checkout_session_id | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-09 | orders.stripe_checkout_session_id | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-10 | orders.stripe_checkout_session_id | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-01 | orders.stripe_payment_intent_id | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-02 | orders.stripe_payment_intent_id | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-03 | orders.stripe_payment_intent_id | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-04 | orders.stripe_payment_intent_id | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-05 | orders.stripe_payment_intent_id | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-06 | orders.stripe_payment_intent_id | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-07 | orders.stripe_payment_intent_id | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-08 | orders.stripe_payment_intent_id | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-09 | orders.stripe_payment_intent_id | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-10 | orders.stripe_payment_intent_id | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-01 | orders.paid_at | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-02 | orders.paid_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-03 | orders.paid_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-04 | orders.paid_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-05 | orders.paid_at | Max -1 | Input="tttttttttttttttttttt...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-06 | orders.paid_at | Max (Boundary) | Input="tttttttttttttttttttt...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-07 | orders.paid_at | Max +1 | Input="tttttttttttttttttttt...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-08 | orders.paid_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-09 | orders.paid_at | Extreme Max | Input="tttttttttttttttttttt...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-10 | orders.paid_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-01 | orders.checkout_expires_at | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-02 | orders.checkout_expires_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-03 | orders.checkout_expires_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-04 | orders.checkout_expires_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-05 | orders.checkout_expires_at | Max -1 | Input="tttttttttttttttttttt...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-06 | orders.checkout_expires_at | Max (Boundary) | Input="tttttttttttttttttttt...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-07 | orders.checkout_expires_at | Max +1 | Input="tttttttttttttttttttt...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-08 | orders.checkout_expires_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-09 | orders.checkout_expires_at | Extreme Max | Input="tttttttttttttttttttt...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-10 | orders.checkout_expires_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-INVENTORY_STATUS-01 | orders.inventory_status | Extreme Min | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] O-INVENTORY_STATUS-02 | orders.inventory_status | Min -1 | Input="Unknown" | Expected=REJECT | Actual=REJECT
+[PASS] O-INVENTORY_STATUS-03 | orders.inventory_status | Min (Boundary) | Input="none" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-INVENTORY_STATUS-04 | orders.inventory_status | Min +1 | Input="reserved" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-INVENTORY_STATUS-05 | orders.inventory_status | Max -1 | Input="committed" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-INVENTORY_STATUS-06 | orders.inventory_status | Max (Boundary) | Input="released" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-INVENTORY_STATUS-07 | orders.inventory_status | Max +1 | Input="released_x" | Expected=REJECT | Actual=REJECT
+[PASS] O-INVENTORY_STATUS-08 | orders.inventory_status | Mid | Input="committed" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-INVENTORY_STATUS-09 | orders.inventory_status | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[1000 chars]" | Expected=REJECT | Actual=REJECT
+[PASS] O-INVENTORY_STATUS-10 | orders.inventory_status | Invalid data type | Input=123 | Expected=REJECT | Actual=REJECT
+[PASS] O-CREATED_AT-01 | orders.created_at | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-02 | orders.created_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-03 | orders.created_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-04 | orders.created_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-05 | orders.created_at | Max -1 | Input="tttttttttttttttttttt...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-06 | orders.created_at | Max (Boundary) | Input="tttttttttttttttttttt...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-07 | orders.created_at | Max +1 | Input="tttttttttttttttttttt...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-08 | orders.created_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-09 | orders.created_at | Extreme Max | Input="tttttttttttttttttttt...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-10 | orders.created_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-01 | orders.updated_at | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-02 | orders.updated_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-03 | orders.updated_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-04 | orders.updated_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-05 | orders.updated_at | Max -1 | Input="tttttttttttttttttttt...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-06 | orders.updated_at | Max (Boundary) | Input="tttttttttttttttttttt...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-07 | orders.updated_at | Max +1 | Input="tttttttttttttttttttt...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-08 | orders.updated_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-09 | orders.updated_at | Extreme Max | Input="tttttttttttttttttttt...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-10 | orders.updated_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-USER_ID-NULL | orders.user_id | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-FULL_NAME-NULL | orders.full_name | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-PHONE-NULL | orders.phone | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-EMAIL-NULL | orders.email | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-ADDRESS-NULL | orders.address | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-SUBTOTAL-NULL | orders.subtotal | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-DELIVERY_FEE-NULL | orders.delivery_fee | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-TOTAL-NULL | orders.total | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-NULL | orders.status | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_METHOD-NULL | orders.payment_method | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_STATUS-NULL | orders.payment_status | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-CURRENCY-NULL | orders.currency | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-TOTAL_MINOR-NULL | orders.total_minor | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-NULL | orders.checkout_request_id | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-NULL | orders.checkout_request_hash | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-NULL | orders.stripe_checkout_session_id | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-NULL | orders.stripe_payment_intent_id | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-NULL | orders.paid_at | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-NULL | orders.checkout_expires_at | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-INVENTORY_STATUS-NULL | orders.inventory_status | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-CREATED_AT-NULL | orders.created_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-UPDATED_AT-NULL | orders.updated_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] O-ID-DEFAULT | orders.id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-USER_ID-OMIT | orders.user_id | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] O-FULL_NAME-OMIT | orders.full_name | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] O-PHONE-OMIT | orders.phone | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] O-EMAIL-OMIT | orders.email | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] O-ADDRESS-OMIT | orders.address | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] O-SUBTOTAL-OMIT | orders.subtotal | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] O-DELIVERY_FEE-OMIT | orders.delivery_fee | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] O-TOTAL-OMIT | orders.total | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-DEFAULT | orders.status | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_METHOD-DEFAULT | orders.payment_method | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAYMENT_STATUS-DEFAULT | orders.payment_status | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CURRENCY-DEFAULT | orders.currency | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL_MINOR-DEFAULT | orders.total_minor | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-DEFAULT | orders.checkout_request_id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_HASH-DEFAULT | orders.checkout_request_hash | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-DEFAULT | orders.stripe_checkout_session_id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-DEFAULT | orders.stripe_payment_intent_id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-PAID_AT-DEFAULT | orders.paid_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_EXPIRES_AT-DEFAULT | orders.checkout_expires_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-INVENTORY_STATUS-DEFAULT | orders.inventory_status | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CREATED_AT-DEFAULT | orders.created_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-UPDATED_AT-DEFAULT | orders.updated_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-01 | order_items.id | Extreme Min | Input=-2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-02 | order_items.id | Min -1 | Input=-1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-03 | order_items.id | Min (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-04 | order_items.id | Min +1 | Input=2 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-05 | order_items.id | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-06 | order_items.id | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-07 | order_items.id | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-08 | order_items.id | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-09 | order_items.id | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ID-10 | order_items.id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] OI-ORDER_ID-01 | order_items.order_id | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] OI-ORDER_ID-02 | order_items.order_id | Min -1 | Input=0 | Expected=REJECT | Actual=REJECT
+[PASS] OI-ORDER_ID-03 | order_items.order_id | Min (Boundary) | Input=1 | Expected=REJECT | Actual=REJECT
+[PASS] OI-ORDER_ID-04 | order_items.order_id | Min +1 | Input=2 | Expected=REJECT | Actual=REJECT
+[PASS] OI-ORDER_ID-05 | order_items.order_id | Max -1 | Input=2147483646 | Expected=REJECT | Actual=REJECT
+[PASS] OI-ORDER_ID-06 | order_items.order_id | Max (Boundary) | Input=2147483647 | Expected=REJECT | Actual=REJECT
+[PASS] OI-ORDER_ID-07 | order_items.order_id | Max +1 | Input=2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] OI-ORDER_ID-08 | order_items.order_id | Mid | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ORDER_ID-09 | order_items.order_id | Extreme Max | Input=9007199254740991 | Expected=REJECT | Actual=REJECT
+[PASS] OI-ORDER_ID-10 | order_items.order_id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-01 | order_items.product_id | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-02 | order_items.product_id | Min -1 | Input=0 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-03 | order_items.product_id | Min (Boundary) | Input=1 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-04 | order_items.product_id | Min +1 | Input=2 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-05 | order_items.product_id | Max -1 | Input=2147483646 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-06 | order_items.product_id | Max (Boundary) | Input=2147483647 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-07 | order_items.product_id | Max +1 | Input=2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-08 | order_items.product_id | Mid | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_ID-09 | order_items.product_id | Extreme Max | Input=9007199254740991 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-10 | order_items.product_id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_SLUG-01 | order_items.product_slug | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-02 | order_items.product_slug | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-03 | order_items.product_slug | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-04 | order_items.product_slug | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-05 | order_items.product_slug | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-06 | order_items.product_slug | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-07 | order_items.product_slug | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-08 | order_items.product_slug | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-09 | order_items.product_slug | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-10 | order_items.product_slug | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-01 | order_items.name | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-02 | order_items.name | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-03 | order_items.name | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-04 | order_items.name | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-05 | order_items.name | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-06 | order_items.name | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-07 | order_items.name | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-08 | order_items.name | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-09 | order_items.name | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-NAME-10 | order_items.name | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-01 | order_items.brand | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-02 | order_items.brand | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-03 | order_items.brand | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-04 | order_items.brand | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-05 | order_items.brand | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-06 | order_items.brand | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-07 | order_items.brand | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-08 | order_items.brand | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-09 | order_items.brand | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-BRAND-10 | order_items.brand | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRICE-01 | order_items.price | Extreme Min | Input=-999999999 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRICE-02 | order_items.price | Min -1 | Input=-0.01 | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRICE-03 | order_items.price | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRICE-04 | order_items.price | Min +1 | Input=0.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRICE-05 | order_items.price | Max -1 | Input=999999999.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRICE-06 | order_items.price | Max (Boundary) | Input=1000000000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRICE-07 | order_items.price | Max +1 | Input=1000000000.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRICE-08 | order_items.price | Mid | Input=49.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRICE-09 | order_items.price | Extreme Max | Input=1e+308 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRICE-10 | order_items.price | Invalid data type | Input="abc" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-UNIT_AMOUNT_MINOR-01 | order_items.unit_amount_minor | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] OI-UNIT_AMOUNT_MINOR-02 | order_items.unit_amount_minor | Min -1 | Input=-1 | Expected=REJECT | Actual=REJECT
+[PASS] OI-UNIT_AMOUNT_MINOR-03 | order_items.unit_amount_minor | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-UNIT_AMOUNT_MINOR-04 | order_items.unit_amount_minor | Min +1 | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-UNIT_AMOUNT_MINOR-05 | order_items.unit_amount_minor | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-UNIT_AMOUNT_MINOR-06 | order_items.unit_amount_minor | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-UNIT_AMOUNT_MINOR-07 | order_items.unit_amount_minor | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-UNIT_AMOUNT_MINOR-08 | order_items.unit_amount_minor | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-UNIT_AMOUNT_MINOR-09 | order_items.unit_amount_minor | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-UNIT_AMOUNT_MINOR-10 | order_items.unit_amount_minor | Invalid data type | Input="not-a-number" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-01 | order_items.quantity | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] OI-QUANTITY-02 | order_items.quantity | Min -1 | Input=0 | Expected=REJECT | Actual=REJECT
+[PASS] OI-QUANTITY-03 | order_items.quantity | Min (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-04 | order_items.quantity | Min +1 | Input=2 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-05 | order_items.quantity | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-06 | order_items.quantity | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-07 | order_items.quantity | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-08 | order_items.quantity | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-09 | order_items.quantity | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-10 | order_items.quantity | Invalid data type | Input="not-a-number" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ORDER_ID-NULL | order_items.order_id | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-NULL | order_items.product_id | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-NULL | order_items.product_slug | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] OI-NAME-NULL | order_items.name | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] OI-BRAND-NULL | order_items.brand | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRICE-NULL | order_items.price | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] OI-UNIT_AMOUNT_MINOR-NULL | order_items.unit_amount_minor | Other test: optional field NULL | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-NULL | order_items.quantity | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] OI-ID-DEFAULT | order_items.id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ORDER_ID-OMIT | order_items.order_id | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRODUCT_ID-DEFAULT | order_items.product_id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_SLUG-OMIT | order_items.product_slug | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] OI-NAME-OMIT | order_items.name | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] OI-BRAND-OMIT | order_items.brand | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] OI-PRICE-OMIT | order_items.price | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] OI-UNIT_AMOUNT_MINOR-DEFAULT | order_items.unit_amount_minor | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-QUANTITY-OMIT | order_items.quantity | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-CASE-01 | orders.status | Other test: enum is case-sensitive | Input="PENDING" | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-CASE-02 | orders.status | Other test: enum is case-sensitive | Input="PROCESSING" | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-CASE-03 | orders.status | Other test: enum is case-sensitive | Input="COMPLETED" | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-CASE-04 | orders.status | Other test: enum is case-sensitive | Input="CANCELLED" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_METHOD-CASE-01 | orders.payment_method | Other test: enum is case-sensitive | Input="CASH_ON_DELIVERY" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_METHOD-CASE-02 | orders.payment_method | Other test: enum is case-sensitive | Input="STRIPE" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-CASE-01 | orders.payment_status | Other test: enum is case-sensitive | Input="UNKNOWN" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-CASE-02 | orders.payment_status | Other test: enum is case-sensitive | Input="UNPAID" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-CASE-03 | orders.payment_status | Other test: enum is case-sensitive | Input="PAID" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-CASE-04 | orders.payment_status | Other test: enum is case-sensitive | Input="FAILED" | Expected=REJECT | Actual=REJECT
+[PASS] O-PAYMENT_STATUS-CASE-05 | orders.payment_status | Other test: enum is case-sensitive | Input="EXPIRED" | Expected=REJECT | Actual=REJECT
+[PASS] O-INVENTORY_STATUS-CASE-01 | orders.inventory_status | Other test: enum is case-sensitive | Input="NONE" | Expected=REJECT | Actual=REJECT
+[PASS] O-INVENTORY_STATUS-CASE-02 | orders.inventory_status | Other test: enum is case-sensitive | Input="RESERVED" | Expected=REJECT | Actual=REJECT
+[PASS] O-INVENTORY_STATUS-CASE-03 | orders.inventory_status | Other test: enum is case-sensitive | Input="COMMITTED" | Expected=REJECT | Actual=REJECT
+[PASS] O-INVENTORY_STATUS-CASE-04 | orders.inventory_status | Other test: enum is case-sensitive | Input="RELEASED" | Expected=REJECT | Actual=REJECT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-UNIQUE-01 | orders.stripe_checkout_session_id | Other test: duplicate session id | Input="cs_dup" | Expected=REJECT | Actual=REJECT
+[PASS] O-STRIPE_CHECKOUT_SESSION_ID-UNIQUE-02 | orders.stripe_checkout_session_id | Other test: two orders with NULL session id | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-UNIQUE-01 | orders.stripe_payment_intent_id | Other test: duplicate payment intent id | Input="pi_dup" | Expected=REJECT | Actual=REJECT
+[PASS] O-STRIPE_PAYMENT_INTENT_ID-UNIQUE-02 | orders.stripe_payment_intent_id | Other test: two orders with NULL payment intent id | Input=NULL | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-CHECKOUT_REQUEST_ID-UNIQUE-01 | orders.checkout_request_id | Other test: same request id, same user | Input="req-dup" | Expected=REJECT | Actual=REJECT
+[PASS] O-CHECKOUT_REQUEST_ID-UNIQUE-02 | orders.checkout_request_id | Other test: same request id, different user | Input="req-dup" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-TOTAL-CONSISTENCY-01 | orders.total | Other test: total != subtotal + delivery_fee (API must check) | Input=999 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-EMAIL-FORMAT-01 | orders.email | Other test: malformed email format (API must check) | Input="not-an-email" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-STATUS-UPDATE-01 | orders.status | Other test: UPDATE to an invalid status | Input="Shipped" | Expected=REJECT | Actual=REJECT
+[PASS] O-STATUS-UPDATE-02 | orders.status | Other test: UPDATE to a valid status | Input="Completed" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ORDER_ID-MANY-01 | order_items.order_id | Other test: same product twice in one order (no UNIQUE) | Input="fixture-product-1000001" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-PRODUCT_ID-SETNULL-01 | order_items.product_id | Other test: product deleted -> line kept, product_id NULL | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] OI-ORDER_ID-CASCADE-01 | order_items.order_id | Other test: order deleted -> items cascade | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] O-USER_ID-CASCADE-01 | orders.user_id | Other test: user deleted -> orders and items cascade | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+=============================================================================================================================
+SUMMARY: 411 PASSED, 0 FAILED, 411 TOTAL
+Finished: 2026-12-01T20:56:12.935Z

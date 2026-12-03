@@ -1,0 +1,128 @@
+TREDO REVIEWS (reviews) — FULL ATTRIBUTE TEST LOG
+Started: 2026-12-01T20:55:53.505Z
+Database: isolated in-memory SQLite; project database is untouched
+Schema: lib/schema.sql + the index/column additions from lib/migrations.ts (v1 payment indexes, v3 reviews.rating)
+Table: reviews (rating column added as in migration v3)
+Each column runs all 10 test-template categories, then NULL / omitted-value checks.
+Expected values describe what the SQLite schema itself enforces; rules enforced only by the API are noted as ACCEPT.
+=============================================================================================================================
+[PASS] R-ID-01 | reviews.id | Extreme Min | Input=-2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-ID-02 | reviews.id | Min -1 | Input=-1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-ID-03 | reviews.id | Min (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-ID-04 | reviews.id | Min +1 | Input=2 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-ID-05 | reviews.id | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-ID-06 | reviews.id | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-ID-07 | reviews.id | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-ID-08 | reviews.id | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-ID-09 | reviews.id | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-ID-10 | reviews.id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] R-PRODUCT_SLUG-01 | reviews.product_slug | Extreme Min | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] R-PRODUCT_SLUG-02 | reviews.product_slug | Min -1 | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] R-PRODUCT_SLUG-03 | reviews.product_slug | Min (Boundary) | Input="a" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-PRODUCT_SLUG-04 | reviews.product_slug | Min +1 | Input="ab" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-PRODUCT_SLUG-05 | reviews.product_slug | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[99 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-PRODUCT_SLUG-06 | reviews.product_slug | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[100 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-PRODUCT_SLUG-07 | reviews.product_slug | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[101 chars]" | Expected=REJECT | Actual=REJECT
+[PASS] R-PRODUCT_SLUG-08 | reviews.product_slug | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[50 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-PRODUCT_SLUG-09 | reviews.product_slug | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[500 chars]" | Expected=REJECT | Actual=REJECT
+[PASS] R-PRODUCT_SLUG-10 | reviews.product_slug | Invalid data type | Input=123 | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-01 | reviews.user_id | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-02 | reviews.user_id | Min -1 | Input=0 | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-03 | reviews.user_id | Min (Boundary) | Input=1 | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-04 | reviews.user_id | Min +1 | Input=2 | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-05 | reviews.user_id | Max -1 | Input=2147483646 | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-06 | reviews.user_id | Max (Boundary) | Input=2147483647 | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-07 | reviews.user_id | Max +1 | Input=2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-08 | reviews.user_id | Mid | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_ID-09 | reviews.user_id | Extreme Max | Input=9007199254740991 | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-10 | reviews.user_id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_NAME-01 | reviews.user_name | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_NAME-02 | reviews.user_name | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_NAME-03 | reviews.user_name | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_NAME-04 | reviews.user_name | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_NAME-05 | reviews.user_name | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_NAME-06 | reviews.user_name | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_NAME-07 | reviews.user_name | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_NAME-08 | reviews.user_name | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_NAME-09 | reviews.user_name | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_NAME-10 | reviews.user_name | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-01 | reviews.user_email | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-02 | reviews.user_email | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-03 | reviews.user_email | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-04 | reviews.user_email | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-05 | reviews.user_email | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-06 | reviews.user_email | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-07 | reviews.user_email | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-08 | reviews.user_email | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-09 | reviews.user_email | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_EMAIL-10 | reviews.user_email | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-COMMENT-01 | reviews.comment | Extreme Min | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] R-COMMENT-02 | reviews.comment | Min -1 | Input="" | Expected=REJECT | Actual=REJECT
+[PASS] R-COMMENT-03 | reviews.comment | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-COMMENT-04 | reviews.comment | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-COMMENT-05 | reviews.comment | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[1999 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-COMMENT-06 | reviews.comment | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[2000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-COMMENT-07 | reviews.comment | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[2001 chars]" | Expected=REJECT | Actual=REJECT
+[PASS] R-COMMENT-08 | reviews.comment | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-COMMENT-09 | reviews.comment | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[10000 chars]" | Expected=REJECT | Actual=REJECT
+[PASS] R-COMMENT-10 | reviews.comment | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-01 | reviews.created_at | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-02 | reviews.created_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-03 | reviews.created_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-04 | reviews.created_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-05 | reviews.created_at | Max -1 | Input="tttttttttttttttttttt...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-06 | reviews.created_at | Max (Boundary) | Input="tttttttttttttttttttt...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-07 | reviews.created_at | Max +1 | Input="tttttttttttttttttttt...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-08 | reviews.created_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-09 | reviews.created_at | Extreme Max | Input="tttttttttttttttttttt...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-CREATED_AT-10 | reviews.created_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-01 | reviews.updated_at | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-02 | reviews.updated_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-03 | reviews.updated_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-04 | reviews.updated_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-05 | reviews.updated_at | Max -1 | Input="tttttttttttttttttttt...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-06 | reviews.updated_at | Max (Boundary) | Input="tttttttttttttttttttt...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-07 | reviews.updated_at | Max +1 | Input="tttttttttttttttttttt...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-08 | reviews.updated_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-09 | reviews.updated_at | Extreme Max | Input="tttttttttttttttttttt...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-10 | reviews.updated_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-01 | reviews.rating | Extreme Min | Input=-2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-02 | reviews.rating | Min -1 | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-03 | reviews.rating | Min (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-04 | reviews.rating | Min +1 | Input=2 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-05 | reviews.rating | Max -1 | Input=4 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-06 | reviews.rating | Max (Boundary) | Input=5 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-07 | reviews.rating | Max +1 | Input=6 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-08 | reviews.rating | Mid | Input=3 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-09 | reviews.rating | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-10 | reviews.rating | Invalid data type | Input="five" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-PRODUCT_SLUG-NULL | reviews.product_slug | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-NULL | reviews.user_id | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_NAME-NULL | reviews.user_name | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_EMAIL-NULL | reviews.user_email | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] R-COMMENT-NULL | reviews.comment | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] R-CREATED_AT-NULL | reviews.created_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] R-UPDATED_AT-NULL | reviews.updated_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] R-RATING-NULL | reviews.rating | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] R-ID-DEFAULT | reviews.id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-PRODUCT_SLUG-OMIT | reviews.product_slug | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_ID-OMIT | reviews.user_id | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_NAME-OMIT | reviews.user_name | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_EMAIL-OMIT | reviews.user_email | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] R-COMMENT-OMIT | reviews.comment | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] R-CREATED_AT-DEFAULT | reviews.created_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-UPDATED_AT-DEFAULT | reviews.updated_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-DEFAULT | reviews.rating | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-COMMENT-02 | reviews.comment | Other test: whitespace-only comment (API should trim) | Input="   " | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-COMMENT-03 | reviews.comment | Other test: multi-byte characters count as characters (2000 x emoji) | Input="😀😀😀😀😀😀😀😀😀😀...[4000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-COMMENT-04 | reviews.comment | Other test: 2001 multi-byte characters | Input="😀😀😀😀😀😀😀😀😀😀...[4002 chars]" | Expected=REJECT | Actual=REJECT
+[PASS] R-RATING-02 | reviews.rating | Other test: fractional rating 4.5 (API must reject) | Input=4.5 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-RATING-03 | reviews.rating | Other test: explicit NULL rating | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] R-USER_EMAIL-FORMAT-01 | reviews.user_email | Other test: malformed email format (API must check) | Input="not-an-email" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_ID-MANY-01 | reviews.user_id | Other test: same user reviews same product twice (no UNIQUE) | Input="fixture-product-1000001" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-PRODUCT_SLUG-UPDATE-01 | reviews.product_slug | Other test: renaming a reviewed product's slug (no ON UPDATE CASCADE) | Input="renamed-slug" | Expected=REJECT | Actual=REJECT
+[PASS] R-PRODUCT_SLUG-CASCADE-01 | reviews.product_slug | Other test: product deleted -> reviews cascade | Input="fixture-product-1000001" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] R-USER_ID-CASCADE-01 | reviews.user_id | Other test: user deleted -> reviews cascade | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+=============================================================================================================================
+SUMMARY: 117 PASSED, 0 FAILED, 117 TOTAL
+Finished: 2026-12-01T20:55:53.540Z

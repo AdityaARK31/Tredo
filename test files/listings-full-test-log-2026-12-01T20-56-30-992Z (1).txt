@@ -1,0 +1,285 @@
+TREDO LISTINGS (products + product_images) — FULL ATTRIBUTE TEST LOG
+Started: 2026-12-01T20:56:31.008Z
+Database: isolated in-memory SQLite; project database is untouched
+Schema: lib/schema.sql + the index/column additions from lib/migrations.ts (v1 payment indexes, v3 reviews.rating)
+Tables: products, product_images
+Each column runs all 10 test-template categories, then NULL / omitted-value checks.
+Expected values describe what the SQLite schema itself enforces; rules enforced only by the API are noted as ACCEPT.
+=============================================================================================================================
+[PASS] P-ID-01 | products.id | Extreme Min | Input=-2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-ID-02 | products.id | Min -1 | Input=-1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-ID-03 | products.id | Min (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-ID-04 | products.id | Min +1 | Input=2 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-ID-05 | products.id | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-ID-06 | products.id | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-ID-07 | products.id | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-ID-08 | products.id | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-ID-09 | products.id | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-ID-10 | products.id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] P-NAME-01 | products.name | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-02 | products.name | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-03 | products.name | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-04 | products.name | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-05 | products.name | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-06 | products.name | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-07 | products.name | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-08 | products.name | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-09 | products.name | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-10 | products.name | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-01 | products.sku | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-02 | products.sku | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-03 | products.sku | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-04 | products.sku | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-05 | products.sku | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-06 | products.sku | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-07 | products.sku | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-08 | products.sku | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-09 | products.sku | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-10 | products.sku | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-01 | products.availability | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-02 | products.availability | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-03 | products.availability | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-04 | products.availability | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-05 | products.availability | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-06 | products.availability | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-07 | products.availability | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-08 | products.availability | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-09 | products.availability | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-10 | products.availability | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRICE-01 | products.price | Extreme Min | Input=-999999999 | Expected=REJECT | Actual=REJECT
+[PASS] P-PRICE-02 | products.price | Min -1 | Input=-0.01 | Expected=REJECT | Actual=REJECT
+[PASS] P-PRICE-03 | products.price | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRICE-04 | products.price | Min +1 | Input=0.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRICE-05 | products.price | Max -1 | Input=999999999.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRICE-06 | products.price | Max (Boundary) | Input=1000000000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRICE-07 | products.price | Max +1 | Input=1000000000.01 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRICE-08 | products.price | Mid | Input=49.99 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRICE-09 | products.price | Extreme Max | Input=1e+308 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRICE-10 | products.price | Invalid data type | Input="abc" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-01 | products.color | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-02 | products.color | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-03 | products.color | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-04 | products.color | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-05 | products.color | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-06 | products.color | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-07 | products.color | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-08 | products.color | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-09 | products.color | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-COLOR-10 | products.color | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-QUANTITY-01 | products.quantity | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] P-QUANTITY-02 | products.quantity | Min -1 | Input=-1 | Expected=REJECT | Actual=REJECT
+[PASS] P-QUANTITY-03 | products.quantity | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-QUANTITY-04 | products.quantity | Min +1 | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-QUANTITY-05 | products.quantity | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-QUANTITY-06 | products.quantity | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-QUANTITY-07 | products.quantity | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-QUANTITY-08 | products.quantity | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-QUANTITY-09 | products.quantity | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-QUANTITY-10 | products.quantity | Invalid data type | Input="not-a-number" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-01 | products.product_details | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-02 | products.product_details | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-03 | products.product_details | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-04 | products.product_details | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-05 | products.product_details | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-06 | products.product_details | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-07 | products.product_details | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-08 | products.product_details | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-09 | products.product_details | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-PRODUCT_DETAILS-10 | products.product_details | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-01 | products.category | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-02 | products.category | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-03 | products.category | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-04 | products.category | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-05 | products.category | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-06 | products.category | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-07 | products.category | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-08 | products.category | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-09 | products.category | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CATEGORY-10 | products.category | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-01 | products.subcategory | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-02 | products.subcategory | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-03 | products.subcategory | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-04 | products.subcategory | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-05 | products.subcategory | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-06 | products.subcategory | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-07 | products.subcategory | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-08 | products.subcategory | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-09 | products.subcategory | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SUBCATEGORY-10 | products.subcategory | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-01 | products.brand | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-02 | products.brand | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-03 | products.brand | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-04 | products.brand | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-05 | products.brand | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-06 | products.brand | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-07 | products.brand | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-08 | products.brand | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-09 | products.brand | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-BRAND-10 | products.brand | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-01 | products.slug | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-02 | products.slug | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-03 | products.slug | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-04 | products.slug | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-05 | products.slug | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-06 | products.slug | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-07 | products.slug | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-08 | products.slug | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-09 | products.slug | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SLUG-10 | products.slug | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-IS_ACTIVE-01 | products.is_active | Extreme Min | Input=-999 | Expected=REJECT | Actual=REJECT
+[PASS] P-IS_ACTIVE-02 | products.is_active | Min -1 | Input=-1 | Expected=REJECT | Actual=REJECT
+[PASS] P-IS_ACTIVE-03 | products.is_active | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-IS_ACTIVE-04 | products.is_active | Min +1 | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-IS_ACTIVE-05 | products.is_active | Max -1 | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-IS_ACTIVE-06 | products.is_active | Max (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-IS_ACTIVE-07 | products.is_active | Max +1 | Input=2 | Expected=REJECT | Actual=REJECT
+[PASS] P-IS_ACTIVE-08 | products.is_active | Mid | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-IS_ACTIVE-09 | products.is_active | Extreme Max | Input=999 | Expected=REJECT | Actual=REJECT
+[PASS] P-IS_ACTIVE-10 | products.is_active | Invalid data type | Input="active" | Expected=REJECT | Actual=REJECT
+[PASS] P-CREATED_AT-01 | products.created_at | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-02 | products.created_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-03 | products.created_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-04 | products.created_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-05 | products.created_at | Max -1 | Input="tttttttttttttttttttt...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-06 | products.created_at | Max (Boundary) | Input="tttttttttttttttttttt...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-07 | products.created_at | Max +1 | Input="tttttttttttttttttttt...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-08 | products.created_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-09 | products.created_at | Extreme Max | Input="tttttttttttttttttttt...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-10 | products.created_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-01 | products.updated_at | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-02 | products.updated_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-03 | products.updated_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-04 | products.updated_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-05 | products.updated_at | Max -1 | Input="tttttttttttttttttttt...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-06 | products.updated_at | Max (Boundary) | Input="tttttttttttttttttttt...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-07 | products.updated_at | Max +1 | Input="tttttttttttttttttttt...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-08 | products.updated_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-09 | products.updated_at | Extreme Max | Input="tttttttttttttttttttt...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-10 | products.updated_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-NULL | products.name | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-SKU-NULL | products.sku | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-AVAILABILITY-NULL | products.availability | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-PRICE-NULL | products.price | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-COLOR-NULL | products.color | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-QUANTITY-NULL | products.quantity | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-PRODUCT_DETAILS-NULL | products.product_details | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-CATEGORY-NULL | products.category | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-SUBCATEGORY-NULL | products.subcategory | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-BRAND-NULL | products.brand | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-SLUG-NULL | products.slug | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-IS_ACTIVE-NULL | products.is_active | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-CREATED_AT-NULL | products.created_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-UPDATED_AT-NULL | products.updated_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] P-ID-DEFAULT | products.id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-NAME-OMIT | products.name | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-SKU-OMIT | products.sku | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-AVAILABILITY-OMIT | products.availability | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-PRICE-OMIT | products.price | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-COLOR-OMIT | products.color | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-QUANTITY-OMIT | products.quantity | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-PRODUCT_DETAILS-OMIT | products.product_details | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-CATEGORY-OMIT | products.category | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-SUBCATEGORY-OMIT | products.subcategory | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-BRAND-OMIT | products.brand | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-SLUG-OMIT | products.slug | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] P-IS_ACTIVE-DEFAULT | products.is_active | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-CREATED_AT-DEFAULT | products.created_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-UPDATED_AT-DEFAULT | products.updated_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-01 | product_images.id | Extreme Min | Input=-2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-02 | product_images.id | Min -1 | Input=-1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-03 | product_images.id | Min (Boundary) | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-04 | product_images.id | Min +1 | Input=2 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-05 | product_images.id | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-06 | product_images.id | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-07 | product_images.id | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-08 | product_images.id | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-09 | product_images.id | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ID-10 | product_images.id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] PI-PRODUCT_ID-01 | product_images.product_id | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] PI-PRODUCT_ID-02 | product_images.product_id | Min -1 | Input=0 | Expected=REJECT | Actual=REJECT
+[PASS] PI-PRODUCT_ID-03 | product_images.product_id | Min (Boundary) | Input=1 | Expected=REJECT | Actual=REJECT
+[PASS] PI-PRODUCT_ID-04 | product_images.product_id | Min +1 | Input=2 | Expected=REJECT | Actual=REJECT
+[PASS] PI-PRODUCT_ID-05 | product_images.product_id | Max -1 | Input=2147483646 | Expected=REJECT | Actual=REJECT
+[PASS] PI-PRODUCT_ID-06 | product_images.product_id | Max (Boundary) | Input=2147483647 | Expected=REJECT | Actual=REJECT
+[PASS] PI-PRODUCT_ID-07 | product_images.product_id | Max +1 | Input=2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] PI-PRODUCT_ID-08 | product_images.product_id | Mid | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-PRODUCT_ID-09 | product_images.product_id | Extreme Max | Input=9007199254740991 | Expected=REJECT | Actual=REJECT
+[PASS] PI-PRODUCT_ID-10 | product_images.product_id | Invalid data type | Input="not-an-integer" | Expected=REJECT | Actual=REJECT
+[PASS] PI-FILENAME-01 | product_images.filename | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-02 | product_images.filename | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-03 | product_images.filename | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-04 | product_images.filename | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-05 | product_images.filename | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-06 | product_images.filename | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-07 | product_images.filename | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-08 | product_images.filename | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-09 | product_images.filename | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-10 | product_images.filename | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-01 | product_images.original_name | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-02 | product_images.original_name | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-03 | product_images.original_name | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-04 | product_images.original_name | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-05 | product_images.original_name | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-06 | product_images.original_name | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-07 | product_images.original_name | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-08 | product_images.original_name | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-09 | product_images.original_name | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-ORIGINAL_NAME-10 | product_images.original_name | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-01 | product_images.content_type | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-02 | product_images.content_type | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-03 | product_images.content_type | Min (Boundary) | Input="A" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-04 | product_images.content_type | Min +1 | Input="AB" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-05 | product_images.content_type | Max -1 | Input="NNNNNNNNNNNNNNNNNNNN...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-06 | product_images.content_type | Max (Boundary) | Input="XXXXXXXXXXXXXXXXXXXX...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-07 | product_images.content_type | Max +1 | Input="YYYYYYYYYYYYYYYYYYYY...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-08 | product_images.content_type | Mid | Input="MMMMMMMMMMMMMMMMMMMM...[128 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-09 | product_images.content_type | Extreme Max | Input="ZZZZZZZZZZZZZZZZZZZZ...[100000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-10 | product_images.content_type | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-POSITION-01 | product_images.position | Extreme Min | Input=-2147483648 | Expected=REJECT | Actual=REJECT
+[PASS] PI-POSITION-02 | product_images.position | Min -1 | Input=-1 | Expected=REJECT | Actual=REJECT
+[PASS] PI-POSITION-03 | product_images.position | Min (Boundary) | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-POSITION-04 | product_images.position | Min +1 | Input=1 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-POSITION-05 | product_images.position | Max -1 | Input=2147483646 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-POSITION-06 | product_images.position | Max (Boundary) | Input=2147483647 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-POSITION-07 | product_images.position | Max +1 | Input=2147483648 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-POSITION-08 | product_images.position | Mid | Input=100000 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-POSITION-09 | product_images.position | Extreme Max | Input=9007199254740991 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-POSITION-10 | product_images.position | Invalid data type | Input="not-a-number" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-01 | product_images.created_at | Extreme Min | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-02 | product_images.created_at | Min -1 | Input="" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-03 | product_images.created_at | Min (Boundary) | Input="0" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-04 | product_images.created_at | Min +1 | Input="1" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-05 | product_images.created_at | Max -1 | Input="tttttttttttttttttttt...[254 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-06 | product_images.created_at | Max (Boundary) | Input="tttttttttttttttttttt...[255 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-07 | product_images.created_at | Max +1 | Input="tttttttttttttttttttt...[256 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-08 | product_images.created_at | Mid | Input="2026-12-01T12:00:00.000Z" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-09 | product_images.created_at | Extreme Max | Input="tttttttttttttttttttt...[1000 chars]" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-10 | product_images.created_at | Invalid data type | Input=123 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-PRODUCT_ID-NULL | product_images.product_id | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] PI-FILENAME-NULL | product_images.filename | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] PI-ORIGINAL_NAME-NULL | product_images.original_name | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] PI-CONTENT_TYPE-NULL | product_images.content_type | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] PI-POSITION-NULL | product_images.position | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] PI-CREATED_AT-NULL | product_images.created_at | Other test: required field NULL | Input=NULL | Expected=REJECT | Actual=REJECT
+[PASS] PI-ID-DEFAULT | product_images.id | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-PRODUCT_ID-OMIT | product_images.product_id | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] PI-FILENAME-OMIT | product_images.filename | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] PI-ORIGINAL_NAME-OMIT | product_images.original_name | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] PI-CONTENT_TYPE-OMIT | product_images.content_type | Other test: required field omitted | Input=DEFAULT/OMITTED | Expected=REJECT | Actual=REJECT
+[PASS] PI-POSITION-DEFAULT | product_images.position | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CREATED_AT-DEFAULT | product_images.created_at | Other test: omitted/default value | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-SKU-UNIQUE-01 | products.sku | Other test: duplicate sku | Input="FIX-1000001" | Expected=REJECT | Actual=REJECT
+[PASS] P-SKU-UNIQUE-02 | products.sku | Other test: duplicate sku with different case | Input="fix-1000001" | Expected=REJECT | Actual=REJECT
+[PASS] P-SLUG-UNIQUE-01 | products.slug | Other test: duplicate slug | Input="fixture-product-1000001" | Expected=REJECT | Actual=REJECT
+[PASS] P-SLUG-UNIQUE-02 | products.slug | Other test: duplicate slug with different case | Input="FIXTURE-PRODUCT-1000001" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-AVAILABILITY-FREE-01 | products.availability | Other test: any availability text is accepted (no CHECK) | Input="Whenever" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] P-IS_ACTIVE-HIDDEN-01 | products.is_active | Other test: new listing is hidden until activated | Input=DEFAULT/OMITTED | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-FILENAME-UNIQUE-01 | product_images.filename | Other test: duplicate filename | Input="dup.png" | Expected=REJECT | Actual=REJECT
+[PASS] PI-FILENAME-UNIQUE-02 | product_images.filename | Other test: duplicate filename with different case | Input="DUP.PNG" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-CONTENT_TYPE-FREE-01 | product_images.content_type | Other test: non-image content type (API must validate) | Input="text/plain" | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-POSITION-DUP-01 | product_images.position | Other test: two images with the same position on one product | Input=0 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-PRODUCT_ID-MANY-01 | product_images.product_id | Other test: several images for one product | Input=3 | Expected=ACCEPT | Actual=ACCEPT
+[PASS] PI-PRODUCT_ID-CASCADE-01 | product_images.product_id | Other test: product deleted -> images cascade | Input=1000001 | Expected=ACCEPT | Actual=ACCEPT
+=============================================================================================================================
+SUMMARY: 274 PASSED, 0 FAILED, 274 TOTAL
+Finished: 2026-12-01T20:56:31.089Z
